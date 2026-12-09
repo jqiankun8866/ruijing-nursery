@@ -1,0 +1,6 @@
+# Preserve the exact bytes of the published site, including existing line endings.
+* -text
+*.md text eol=lf
+*.py text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

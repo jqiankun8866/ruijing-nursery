@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.csv
+*.pdf
+*.zip
+*.tar.gz
+.env
+.env.*
+*.pem
+*.key
+known_hosts*
+work/
