@@ -1,0 +1,323 @@
+/* 首页专用样式。品牌颜色、文字、按钮及基础网格见 site.css。 */
+
+/* 顶部导航与站内搜索 */
+.head-actions { gap: 10px; }
+
+.site-search-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+}
+
+.site-search-toggle span {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--forest);
+  border-radius: 50%;
+}
+
+.site-search-toggle span::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  bottom: -3px;
+  width: 8px;
+  height: 2px;
+  background: var(--forest);
+  transform: rotate(45deg);
+}
+
+/* 首屏轮播。照片与文字遮罩共用图像区域，底部单独留给控制条。 */
+.hero {
+  --strip-height: 62px;
+  --cinema-background: #14211b;
+  align-items: flex-end;
+  min-height: clamp(464px, 41vw, 705px);
+  padding-bottom: var(--strip-height);
+  background: var(--cinema-background);
+}
+
+.hero-image,
+.hero::after {
+  height: calc(100% - var(--strip-height));
+}
+
+.hero-image {
+  object-position: center 51%;
+  filter: saturate(.94) brightness(1.12);
+}
+
+.hero::after {
+  background: linear-gradient(19deg, #08170fe8 0%, #13251c3b 45%, transparent 70%);
+}
+
+.hero-inner { padding-block: clamp(35px, 4.3vw, 80px); }
+
+.hero h1 {
+  max-width: none;
+  font-size: clamp(42px, 4.5vw, 84px);
+}
+
+.hero-actions { margin-top: 22px; }
+
+.hero-controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: var(--strip-height);
+  padding: 3px 8px;
+  color: #e6ebe2;
+  background: var(--cinema-background);
+  border-top: 1px solid #516055;
+  border-radius: 3px;
+}
+
+.hero-controls button {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid #728277;
+  border-radius: 50%;
+  color: white;
+  background: transparent;
+  font: 25px/1 Arial, sans-serif;
+}
+
+.hero-controls button:hover { background: #354a3d; }
+.hero-controls button:focus-visible { outline-offset: 2px; }
+
+.hero-caption {
+  min-width: min(12em, 45%);
+  color: #f1f3ed;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: center;
+  letter-spacing: .04em;
+  overflow-wrap: anywhere;
+}
+
+/* 精选单株与工程场景 */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.section-head a,
+.section-head span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.section-head a { text-underline-offset: .32em; }
+
+.featured-grid,
+.scene-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2.1vw, 32px);
+}
+
+.featured-plant {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.featured-plant img {
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  object-position: center 48%;
+  background: #e9ece2;
+}
+
+.featured-plant strong { font-size: clamp(17px, 1.4vw, 22px); }
+.featured-plant span { color: var(--muted); font-size: 13px; }
+
+.scene-card {
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  text-align: left;
+  color: var(--ink);
+}
+
+.scene-card img {
+  width: 100%;
+  aspect-ratio: 1.67;
+  object-fit: cover;
+}
+
+.scene-label {
+  display: block;
+  padding: 12px 0;
+  font-weight: 650;
+}
+
+.scene-card[aria-pressed="true"] { border-bottom-color: var(--green); }
+
+.featured-plant:hover strong,
+.scene-card:hover .scene-label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.projects .project-guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6%;
+}
+
+.project-guide .text-action { flex: none; }
+.visit-link { margin-left: 20px; }
+
+/* 采购指南 */
+.guide-section { background: var(--paper); }
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(210px, .8fr) 1.45fr;
+  gap: 9%;
+}
+
+.guide-layout p { color: var(--muted); max-width: 54ch; }
+#guide-list details { border-top: 1px solid #bdc9bc; }
+#guide-list details:last-child { border-bottom: 1px solid #bdc9bc; }
+#guide-list details p { margin: 0 0 18px; }
+
+#guide-list summary {
+  padding: 18px 4px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+/* 全站搜索、工程案例详情弹窗 */
+.home-dialog {
+  position: fixed;
+  margin: auto;
+  width: min(560px, calc(100% - 28px));
+  max-height: 85dvh;
+  overflow: auto;
+  border: 0;
+  border-radius: 6px;
+  padding: clamp(22px, 4vw, 36px);
+  color: var(--ink);
+}
+
+.home-dialog::backdrop { background: rgb(15 34 25 / 55%); }
+.home-dialog h2 { margin: 0 0 20px; }
+
+.home-close {
+  float: right;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 4px 10px;
+  color: var(--green);
+}
+
+.home-search-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #8ea394;
+  border-radius: 3px;
+}
+
+.home-search-results { display: grid; margin-top: 12px; }
+.home-spec-search {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--green);
+  font-size: 14px;
+  text-underline-offset: .25em;
+}
+
+.home-search-results a {
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.home-search-results a:hover { text-decoration: underline; }
+
+/* 页脚咨询入口 */
+.footer-links,
+.footer-consult {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-consult { margin-top: 10px; }
+
+.footer-consult button {
+  border: 0;
+  background: transparent;
+  padding: 3px 0;
+  color: #425f4c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: .32em;
+}
+
+/* 适配平板、窄屏及放大浏览 */
+@media (min-width: 801px) and (max-width: 1140px) {
+  .topbar { gap: 12px; }
+  .site-nav { gap: 13px; margin: auto; }
+  .site-nav a { font-size: 13px; }
+  .head-actions { gap: 3px; }
+  .head-inquire { padding-inline: 12px; }
+}
+
+@media (max-width: 800px) {
+  .hero { min-height: 430px; }
+  .guide-layout { grid-template-columns: 1fr; gap: 24px; }
+}
+
+@media (max-width: 640px) {
+  .hero { --strip-height: 55px; min-height: 404px; }
+  .hero h1 { font-size: clamp(36px, 8.4vw, 47px); }
+  .hero-caption { min-width: min(11em, 45%); font-size: 12px; }
+}
+
+@media (max-width: 620px) {
+  .topbar { gap: 5px; }
+  .head-actions { gap: 1px; }
+  .section-head { margin-bottom: 18px; }
+  .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px; }
+  .featured-plant { display: flex; flex-direction: column; gap: 3px; }
+  .featured-plant span { font-size: 12px; }
+  .scene-cards { gap: 7px; }
+  .scene-card img { aspect-ratio: .98; }
+  .scene-label { font-size: 14px; }
+  .projects .project-guide { display: block; }
+}
+
+@media (max-width: 370px) {
+  .head-inquire { white-space: nowrap; padding-inline: 7px; font-size: 12px; }
+  .site-search-toggle { width: 34px; }
+}

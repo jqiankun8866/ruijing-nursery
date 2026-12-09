@@ -1,0 +1,187 @@
+/* 林间放映。图像、标题和放映控制分开排布，色彩由深松绿过渡至浅灰绿。 */
+:root {
+  --ink:#25362e;
+  --green:#2e503c;
+  --forest:#223d30;
+  --line:#d1dad0;
+  --paper:#f0f3eb;
+  --muted:#526559;
+  --header:72px;
+  --gutter:clamp(22px,5vw,84px);
+  --film-bg:#18251f;
+  --film-ink:#f1eee3;
+  --film-line:#546458;
+  --film-serif:"Songti SC",SimSun,"STSong",serif;
+}
+.site-header { background:var(--film-bg); border-bottom:1px solid #435449; color:var(--film-ink); }
+.wordmark { font:500 26px var(--film-serif); letter-spacing:.09em; color:var(--film-ink); }
+.wordmark::before { display:none; }
+.site-nav { gap:clamp(16px,2.1vw,34px); }
+.site-nav a,.site-nav a:hover,.site-nav a[aria-current] { color:#e7ecdf; }
+.site-nav a[aria-current]::after { height:1px; background:#c5cfbe; }
+.site-search-toggle span { border-color:#e6eadf; }
+.site-search-toggle span::after,.menu-toggle span { background:#e6eadf; }
+.head-inquire { color:#f2f3e7; border:1px solid #8b9b8b; border-radius:0; background:transparent; }
+.head-inquire:hover { background:#3a4f40; }
+.hero {
+  display:grid; grid-template-columns:1fr auto;
+  grid-template-areas:"heading heading" "image image" "controls picker" "actions picker";
+  grid-template-rows:auto auto auto auto; align-items:center;
+  gap:0 clamp(15px,3vw,60px);
+  min-height:0;
+  padding:clamp(22px,2.1vw,42px) max(var(--gutter),calc((100vw - 1080px) / 2)) clamp(26px,3vw,54px);
+  background:var(--film-bg); color:var(--film-ink);
+}
+.hero::after { display:none; }
+.hero noscript,.hero .hero-inner { display:contents; }
+.hero h1 {
+  grid-area:heading; margin:0 0 clamp(16px,1.7vw,32px);
+  max-width:none; text-align:center; font:400 clamp(35px,4.1vw,68px)/1.23 var(--film-serif);
+  letter-spacing:.045em;
+}
+.hero > .hero-image,.hero noscript .hero-image {
+  grid-area:image; position:static; z-index:auto; width:100%; height:clamp(285px,29vw,480px);
+  margin:auto; object-fit:cover; object-position:50% 53%; filter:none; border:1px solid #425448;
+}
+.hero .hero-controls {
+  grid-area:controls; align-self:end; position:static; display:flex; justify-content:flex-start;
+  gap:9px; height:auto; padding:0; margin:16px 0 9px;
+  background:transparent; color:var(--film-ink); border:0;
+}
+.hero-controls .hero-caption { min-width:0; font-size:12px; line-height:1.4; color:#d6dfcf; text-align:left; order:-1; margin-right:7px; }
+.hero-controls button { flex:0 0 29px; width:29px; height:29px; padding:0; border-color:#879587; color:#f0f2e8; font-size:22px; }
+.hero-controls button:hover { background:#405749; }
+.hero-actions { grid-area:actions; align-self:start; margin:0; gap:14px; flex-wrap:wrap; }
+.hero-actions .button { border-radius:0; min-width:100px; min-height:36px; padding:7px 13px; font-size:13px; font-weight:500; }
+.hero-actions .button-white { background:#e5e9dc; color:#24392b; border:1px solid #e5e9dc; }
+.hero-actions .button-outline { border:1px solid #869688; color:#e6ecdf; background:transparent; }
+.hero-actions .button-outline:hover { background:#354c3d; }
+.hero .slide-picker { grid-area:picker; display:flex; flex-wrap:wrap; justify-content:flex-end; gap:clamp(9px,1vw,17px); padding:3px; margin-top:17px; }
+.slide-picker button {
+  display:grid; justify-items:center; gap:5px; max-width:85px;
+  border:0; padding:0; background:transparent; color:#c1ccbd; font-size:11px; line-height:1.35;
+}
+.slide-picker button img {
+  display:block; width:clamp(54px,5.4vw,82px); height:clamp(34px,3.1vw,49px);
+  object-fit:cover; opacity:.65;
+}
+.slide-picker button:hover img,.slide-picker button[aria-pressed="true"] img { opacity:1; }
+.slide-picker button[aria-pressed="true"] { color:#f2f2e5; }
+.slide-picker button[aria-pressed="true"] img { outline:1px solid var(--film-ink); outline-offset:2px; }
+.hero button:focus-visible,.hero a:focus-visible,.site-header :focus-visible { outline-color:#eedfb5; }
+.base-section { background:#e9ede4; }
+.base-layout { grid-template-columns:1.25fr 1fr; }
+.base-photo,.button { border-radius:0; }
+.section h2,.contact-section h2 { font-family:var(--film-serif); font-weight:500; letter-spacing:.01em; }
+.projects { background:#fff; border-color:#d1d9cd; }
+.featured-section { background:#f0f2ea; }
+.guide-section { background:#e8eee3; }
+.contact-section { background:var(--film-bg); }
+.contact-section .button-white { color:var(--ink); background:#eef1e5; }
+@media (min-width:801px) and (max-width:1140px) {
+  :root { --gutter:clamp(16px,2vw,25px); }
+  .site-nav { gap:clamp(8px,1.15vw,13px); margin-inline:auto; }
+  .wordmark { font-size:24px; }
+}
+@media (max-width:800px) {
+  :root { --header:63px; --gutter:20px; }
+  .site-nav,.site-nav.is-open { background:var(--film-bg); }
+  .site-nav { gap:0; }
+  .wordmark { font-size:23px; }
+  .base-layout { grid-template-columns:1fr; }
+  .hero {
+    grid-template-columns:1fr; grid-template-areas:"heading" "image" "controls" "picker" "actions";
+    padding:24px var(--gutter) 28px; justify-items:center;
+  }
+  .hero h1 { font-size:clamp(23px,5.4vw,39px); line-height:1.3; margin-bottom:19px; letter-spacing:.005em; }
+  .hero > .hero-image,.hero noscript .hero-image { height:clamp(205px,49vw,360px); }
+  .hero .hero-controls { margin:11px 0 0; justify-content:center; }
+  .hero-controls .hero-caption { font-size:11px; }
+  .hero .slide-picker { margin:13px 0 16px; justify-content:center; gap:13px; }
+  .slide-picker button { font-size:10px; }
+  .slide-picker button img { width:50px; height:32px; }
+  .hero-actions { justify-content:center; }
+}
+@media (max-width:360px) { :root { --gutter:14px; } }
+
+/* 一组放映画幅。左屏沿用苗圃轮播，右屏用实景交代同类树木的空间尺度。 */
+.opening-spread {
+  display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+  grid-template-rows:auto auto auto auto;
+  column-gap:clamp(24px,3.6vw,66px); align-items:start;
+  padding:clamp(22px,2.3vw,43px) max(var(--gutter),calc((100vw - 1360px) / 2)) clamp(32px,3.5vw,55px);
+  background:var(--film-bg); color:var(--film-ink);
+}
+.opening-spread > #home {
+  align-self:stretch; grid-column:1/-1; grid-row:1/5; display:grid;
+  grid-template-columns:subgrid; grid-template-rows:subgrid; grid-template-areas:
+    "heading heading" "image ." "controls ." "actions .";
+  width:100%; padding:0; margin:0; gap:0 clamp(24px,3.6vw,66px);
+  overflow:visible; isolation:auto; min-height:0;
+}
+.opening-spread #hero-title { margin-bottom:clamp(23px,2.6vw,46px); }
+.opening-spread #home > .hero-image,.opening-spread #home noscript .hero-image {
+  height:clamp(250px,23.2vw,376px); aspect-ratio:auto; border-color:#43564b;
+}
+.opening-spread #home .hero-controls {
+  align-self:start; margin:9px 0 0; min-height:27px; flex-wrap:wrap;
+}
+.opening-spread #home .hero-actions { align-self:end; padding-top:10px; }
+.opening-spread #home .slide-picker {
+  grid-area:actions; justify-self:end; align-self:end; margin:0; padding:2px; gap:7px;
+}
+.opening-spread #home .slide-picker button { font-size:10px; }
+.opening-spread #home .slide-picker img { width:38px; height:23px; }
+.opening-spread #home .hero-actions .button { min-width:78px; padding:7px 9px; }
+.opening-spread > .photo-references {
+  grid-column:2; grid-row:2/5; align-self:start; z-index:1;
+  display:grid; grid-template-areas:"figure figure" "heading tabs"; align-items:center;
+  gap:8px 10px; margin:0; padding:0; border:0; min-width:0;
+}
+.opening-spread .reference-grid { grid-area:figure; display:block; }
+.opening-spread .reference-grid figure { margin:0; }
+.opening-spread .reference-grid img {
+  width:100%; height:clamp(250px,23.2vw,376px); object-fit:cover;
+  object-position:center 53%; aspect-ratio:auto; border:1px solid #43564b;
+}
+.opening-spread .reference-grid figcaption {
+  min-height:27px; display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 10px;
+  margin:10px 0 0; font-size:11px; color:#c4d0bf;
+}
+.opening-spread .reference-grid .reference-title { margin:0; font:400 17px/1.4 var(--film-serif); color:var(--film-ink); }
+.opening-spread .reference-grid .reference-location,.opening-spread .reference-grid .reference-specs { margin:0; font-size:11px; color:#c4d0bf; }
+.opening-spread .photo-references-heading { grid-area:heading; margin:0; display:flex; gap:7px; align-items:baseline; flex-wrap:wrap; }
+.opening-spread .photo-references-heading h2 { margin:0; font:400 clamp(17px,1.5vw,26px)/1.4 var(--film-serif); color:#f2efdf; }
+.opening-spread .photo-references-heading a { font-size:10px; color:#c0cdbd; }
+.opening-spread .reference-tabs { grid-area:tabs; display:flex; justify-content:flex-end; flex-wrap:wrap; gap:6px 10px; }
+.opening-spread .reference-tabs button { background:transparent; color:#b5c4b7; padding:4px 1px; border:0; border-bottom:1px solid transparent; font-size:12px; }
+.opening-spread .reference-tabs button[aria-pressed="true"],.opening-spread .reference-tabs button[aria-selected="true"] { color:#eff0dc; border-bottom-color:currentColor; }
+.opening-spread .reference-tabs button:focus-visible { outline-color:#eedfb5; }
+@media (min-width:801px) and (max-width:1080px) {
+  .opening-spread #home .hero-actions { gap:6px; }
+  .opening-spread #home .slide-picker { gap:5px; }
+  .opening-spread #home .slide-picker img { width:29px; height:20px; }
+  .opening-spread .photo-references-heading { display:block; }
+}
+@media (max-width:800px) {
+  .opening-spread { display:block; padding:16px var(--gutter) 28px; }
+  .opening-spread > #home {
+    grid-template-columns:1fr 1fr; grid-template-rows:auto auto auto auto;
+    grid-template-areas:"heading heading" "image image" "controls controls" "actions picker";
+    justify-items:stretch; gap:0 7px;
+  }
+  .opening-spread #hero-title { margin-bottom:12px; }
+  .opening-spread #home > .hero-image,.opening-spread #home noscript .hero-image { height:clamp(118px,31vw,215px); }
+  .opening-spread #home .hero-controls { justify-content:flex-start; margin:4px 0; }
+  .opening-spread #home .hero-actions { justify-content:flex-start; gap:5px; padding:0; }
+  .opening-spread #home .hero-actions .button { min-width:0; min-height:30px; padding:4px 8px; font-size:11px; }
+  .opening-spread #home .slide-picker { grid-area:picker; align-self:center; justify-content:flex-end; gap:5px; }
+  .opening-spread #home .slide-picker img { width:26px; height:17px; }
+  .opening-spread #home .slide-picker button { gap:2px; font-size:9px; }
+  .opening-spread #home .slide-picker button span { display:none; }
+  .opening-spread > .photo-references { margin-top:19px; display:grid; grid-template-areas:"heading tabs" "figure figure"; gap:8px 6px; border-top:1px solid #43564b; padding-top:10px; }
+  .opening-spread .photo-references-heading { gap:4px; }
+  .opening-spread .reference-tabs { gap:7px; }
+  .opening-spread .reference-tabs button { font-size:11px; }
+  .opening-spread .reference-grid img { height:clamp(185px,55vw,340px); }
+}

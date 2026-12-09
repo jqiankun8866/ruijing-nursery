@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1b4030">
+  <meta name="description" content="查询瑞景苗木单株图册，对照树形、胸径、冠幅、公开价格和供货状态，按项目清单询价。">
+  <title>苗木规格与报价｜瑞景苗木</title>
+  <link rel="stylesheet" href="./css/site.css">
+  <link rel="stylesheet" href="./css/spec-guide.css">
+  <link rel="stylesheet" href="./css/inquiry.css">
+  <link rel="stylesheet" href="./css/contact.css">
+  <link rel="stylesheet" href="./skins/shared.css">
+  <script src="./skins/design.js"></script>
+  <script defer src="./js/config.js"></script>
+  <script defer src="./js/api.js"></script>
+  <script defer src="./js/plant-fields.js"></script>
+  <script defer src="./js/plant-filter.js"></script>
+  <script defer src="./js/inquiry.js"></script>
+  <script defer src="./js/contact.js"></script>
+  <script defer src="./js/spec-guide.js"></script>
+</head>
+<body class="sp-page">
+  <a class="skip-link" href="#spec-table">跳到规格表</a>
+  <header class="site-header"><div class="container topbar">
+    <a class="wordmark" href="./index.html" aria-label="瑞景苗木首页">瑞景苗木</a>
+    <nav class="sp-nav" aria-label="主导航"><a href="#spec-table">规格表</a><a href="#spec-terms">规格说明</a></nav>
+    <button class="button head-inquire" type="button" data-basket>询价清单<span data-basket-count></span></button>
+  </div></header>
+  <main class="container sp-main">
+    <section class="sp-intro" aria-labelledby="sp-title">
+      <div class="sp-intro-copy">
+        <a href="./index.html" class="sp-back">返回官网首页</a>
+        <h1 id="sp-title">苗木规格与报价</h1>
+        <p>按工程清单核对尺寸，选好苗木可合并询价。</p>
+        <div class="sp-section-links"><a href="#spec-table">查规格表</a><a href="#spec-terms">看规格说明</a></div>
+      </div>
+      <div class="sp-feature" id="sp-feature" hidden>
+        <div class="sp-feature-copy">
+          <div id="sp-profiles" role="group" aria-label="代表树种"></div>
+          <h2 id="sp-species-name"></h2><p id="sp-species-desc"></p>
+          <button class="sp-under" id="sp-go-species" type="button"></button>
+        </div>
+        <a id="sp-feature-tree" class="sp-feature-photo"><img id="sp-feature-img" alt=""><span id="sp-feature-caption"></span></a>
+      </div>
+    </section>
+    <section id="spec-table" class="sp-catalog" aria-labelledby="sp-list-title">
+      <div class="sp-list-head"><h2 id="sp-list-title">单株规格表</h2><p id="sp-count" role="status">正在读取图册…</p></div>
+      <form id="sp-filters">
+        <div class="sp-search-line">
+          <label>树种<select name="species"><option value="">全部树种</option></select></label>
+          <label class="sp-search">编号或苗木名称<input type="search" name="query" placeholder="例如 A1-770 或 斜飘朴树"></label>
+          <button type="reset" class="sp-reset">重置筛选</button>
+        </div>
+        <details class="sp-advanced" open><summary>按尺寸、价格和供货状态筛选</summary>
+          <div class="sp-advanced-grid">
+            <fieldset><legend>胸径（cm）</legend><div><input name="diameterMin" type="number" min="0" step="any" aria-label="最小胸径" placeholder="最小"><span>至</span><input name="diameterMax" type="number" min="0" step="any" aria-label="最大胸径" placeholder="最大"></div></fieldset>
+            <fieldset><legend>树高（m）</legend><div><input name="heightMin" type="number" min="0" step="any" aria-label="最低树高" placeholder="最低"><span>至</span><input name="heightMax" type="number" min="0" step="any" aria-label="最高树高" placeholder="最高"></div></fieldset>
+            <fieldset><legend>冠幅（m）</legend><div><input name="crownMin" type="number" min="0" step="any" aria-label="最小冠幅" placeholder="最小"><span>至</span><input name="crownMax" type="number" min="0" step="any" aria-label="最大冠幅" placeholder="最大"></div></fieldset>
+            <label>胸径记录<select name="diameterType"><option value="">全部记录</option><option value="single">单值胸径</option><option value="compound">复合胸径</option><option value="missing">胸径待核</option></select></label>
+            <label>价格状态<select name="priceType"><option value="">全部价格</option><option value="published">已公开单价</option><option value="ask">需询价</option></select></label>
+            <label>预算上限（元/株）<input type="number" name="maxPrice" min="0" step="any" placeholder="不限"></label>
+            <label>供货状态<select name="supply"><option value="">全部供货状态</option></select></label>
+          </div>
+          <p>胸径范围只匹配有单值胸径的档案。复合胸径按图册原式展示，可单独筛选。</p>
+        </details>
+      </form>
+      <div id="sp-results"></div>
+    </section>
+    <section id="spec-terms" class="sp-terms" aria-labelledby="sp-term-heading">
+      <h2 id="sp-term-heading">工程选苗规格说明</h2>
+      <dl class="sp-terms-grid">
+        <div><dt>胸径</dt><dd>量树干胸高处的直径。询价时写明厘米数和量取位置，现场按项目约定复核。</dd></div>
+        <div><dt>树高 H</dt><dd>从地面到树冠顶端的垂直高度。道路项目若还要求枝下净空，需另列分枝点高度。</dd></div>
+        <div><dt>冠幅 P</dt><dd>树冠横向展开的宽度。确定主景树时，同时核对种植点周围的实际空间。</dd></div>
+        <div><dt>米径、地径</dt><dd>米径在距地面一米处量取。地径靠近树干基部，供需双方需事先约定量取高度。</dd></div>
+        <div><dt>多杆与复合胸径</dt><dd>图册可能逐杆列出尺寸，例如 21＋21 cm。配苗时逐项核对各杆和整树形态。</dd></div>
+        <div><dt>土球与冠形</dt><dd>写明土球直径、是否要求全冠以及运输限高。具体起挖、包扎方式随苗木确认。</dd></div>
+      </dl>
+      <h3>核对报价包含哪些费用</h3>
+      <dl class="sp-price-terms">
+        <div><dt>苗木单价</dt><dd>先核对树号与规格，再确认是否含税，起苗和包装费用如何计入。</dd></div>
+        <div><dt>上车报价</dt><dd>询问是否包含起挖、土球包扎和吊装上车，另行确认运输费用。</dd></div>
+        <div><dt>到场报价</dt><dd>提供到货地点、到货时间和车辆进场条件，核对运费与卸车费用。</dd></div>
+      </dl>
+      <div class="sp-section-links"><button type="button" class="button head-inquire" data-inquire>按工程清单询价</button><button type="button" class="sp-button" data-visit>预约到圃看苗</button></div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><span>明光市瑞景苗木有限公司</span><a href="./index.html">返回官网首页</a></div></footer>
+  <dialog id="inquiry-dialog"></dialog>
+  <noscript><p class="container">查看单株规格和填写询价时，请启用浏览器的 JavaScript。</p></noscript>
+</body>
+</html>

@@ -1,0 +1,174 @@
+/* 乌桕秋册：轮播是左页，梅褐色竖排题字作右页。 */
+body {
+  --ink: #3b2d2c;
+  --green: #663841;
+  --forest: #512c32;
+  --paper: #f6efe4;
+  --line: #d6c7bb;
+  --muted: #6e5853;
+  --autumn-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+.hero {
+  display: grid; align-items: stretch;
+  grid-template-columns: minmax(0,1.9fr) minmax(245px,1fr);
+  grid-template-rows: clamp(385px, 35vw, 590px) auto;
+  min-height: 0; padding: 0;
+  color: #faf0e1; background: #512c32;
+}
+.hero::after { content: none; }
+.hero noscript { display: contents; }
+.hero .hero-image {
+  position: static; grid-area: 1 / 1; z-index: auto;
+  width: 100%; height: 100%; filter: none; object-fit: cover; object-position: center 55%;
+}
+.hero .hero-inner {
+  grid-area: 1 / 2 / 3 / 3;
+  width: 100%; margin: 0; padding: 24px 15px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  border-left: 1px solid #6b4548;
+}
+.hero h1 {
+  display: flex; flex-direction: row-reverse; gap: .33em;
+  max-width: none; align-items: flex-start;
+  font: 460 clamp(36px, 3.65vw, 62px)/1.12 var(--autumn-serif);
+  letter-spacing: .055em;
+}
+.hero h1 span { writing-mode: vertical-rl; text-orientation: upright; }
+.hero h1 span:nth-child(2) { margin-top: .7em; }
+.hero-actions { justify-content: center; gap: clamp(18px, 2.2vw, 42px); margin-top: clamp(18px, 2.45vw, 44px); }
+.hero .button {
+  min-width: 0; min-height: 39px; padding: 6px 0; border: 0; border-radius: 0;
+  border-bottom: 1px solid #cfafa7; background: transparent; color: #fff3e2;
+  font-size: 14px; font-weight: 520;
+}
+.hero .button:hover { color: #ffe2af; border-color: #ffe2af; background: transparent; }
+.hero .hero-controls {
+  position: static; grid-area: 2 / 1; justify-content: flex-start;
+  height: auto; min-height: 55px; padding: 6px 4.5vw; gap: 10px;
+  background: #512c32; color: #f7ecdf; border: 0; border-radius: 0;
+  border-top: 1px solid #8d6767;
+}
+.hero .hero-caption { order: -1; margin-right: auto; color: #f7ecdf; min-width: 0; text-align: left; }
+.hero-controls button {
+  flex: 0 0 34px; height: 34px; padding: 0;
+  border: 1px solid #b58e89; color: #f7ecdf; background: transparent;
+}
+.hero-controls button:hover { background: #705056; }
+.section h2, .section .section-head h2, .contact-section h2 {
+  color: var(--forest); font-family: var(--autumn-serif); font-weight: 520;
+}
+.base-section, .guide-section { background: #f5ecdf; }
+.base-photo { border-radius: 0; }
+.base-photo figcaption { border-radius: 0; background: #512c32ed; }
+.projects { background: #eadecf; border-color: #d5c1b6; }
+.featured-section, .catalog-section, .cases-section { background: #fcf6ef; }
+.scene-label, .featured-plant strong { font-family: var(--autumn-serif); font-weight: 600; }
+.project-answer p, .case-list p { color: var(--muted); }
+.text-action:hover { color: #843e47; }
+.contact-section { background: #512c32; }
+.contact-section h2, .contact-section p { color: #f9ecdd; }
+.contact-section .button-white { color: #512c32; border-radius: 0; }
+@media(max-width:800px) {
+  .hero { grid-template-columns: minmax(0, 1.65fr) minmax(220px,1fr); }
+}
+@media(max-width:600px) {
+  .hero { grid-template-columns: minmax(0,1.32fr) minmax(130px,.95fr); grid-template-rows: clamp(305px,78vw,429px) auto; }
+  .hero .hero-inner { grid-row: 1; padding: 9px 6px; }
+  .hero h1 { font-size: clamp(26px,6.7vw,37px); line-height: 1.1; gap: .18em; }
+  .hero .hero-image { object-position: center; }
+  .hero .hero-controls { grid-column: 1 / 3; min-height: 49px; gap: 10px; }
+  .hero .button { font-size: 12px; min-height: 31px; padding: 3px 0; }
+  .hero-actions { gap: 8px; margin-top: 13px; flex-wrap: wrap; }
+}
+
+/* 秋册对开：实拍占左页，竖排题字与横幅基地轮播共用右页。 */
+.opening-spread {
+  display: grid;
+  grid-template-columns: minmax(0,1.47fr) minmax(0,1fr);
+  grid-template-areas: "scenery nursery";
+  align-items: stretch;
+  background: #512c32;
+  color: #fff1e3;
+}
+.opening-spread > #home {
+  grid-area: nursery; width: 100%;
+  display: grid; grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(260px,1fr) auto auto; align-content: stretch;
+  margin: 0; padding: 0;
+}
+.opening-spread #home .hero-inner {
+  grid-area: 1 / 1; margin: 0; width: 100%;
+  padding: 26px 5%; border: 0;
+  flex-direction: row-reverse; align-items: center; justify-content: center;
+  gap: clamp(20px,4vw,66px);
+}
+.opening-spread #home h1 { font-size: clamp(31px,2.7vw,47px); }
+.opening-spread #home .hero-actions { flex-direction: column; align-items: flex-start; margin: 0; gap: 5px; }
+.opening-spread #home .hero-image {
+  grid-area: 2 / 1; justify-self: center; width: 74%; height: auto; aspect-ratio: 2.32; object-fit: cover;
+}
+.opening-spread #home .hero-controls {
+  grid-area: 3 / 1; justify-self: center; width: 74%; padding: 5px 0;
+  min-height: 47px; border: 0;
+}
+.opening-spread > .photo-references {
+  grid-area: scenery; align-self: stretch; width: 100%; max-width: none;
+  display: grid; grid-template-columns: minmax(0,1fr);
+  grid-template-areas: "heading" "photo" "tabs"; grid-template-rows: auto 1fr auto;
+  align-content: start; gap: 0; margin: 0; padding: 0;
+  border: 0; border-right: 1px solid #8b6265; background: #512c32; color: #faeee0;
+}
+.opening-spread .photo-references-heading {
+  grid-area: heading; display: flex; align-items: baseline; justify-content: space-between;
+  margin: 0; padding: 15px max(16px, 3vw) 13px; color: #faeee0;
+}
+.opening-spread .photo-references-heading h2 { margin: 0; color: inherit; font: 500 clamp(20px,1.8vw,30px)/1.2 var(--autumn-serif); }
+.opening-spread .photo-references-heading a { color: #f4ddd3; font-size: 12px; }
+.opening-spread .reference-grid { grid-area: photo; min-width: 0; margin: 0; display: block; }
+.opening-spread .reference-grid figure > a { position: relative; display: block; }
+.opening-spread .reference-grid figure img {
+  display: block; width: 100%; height: clamp(300px,32.5vw,560px);
+  object-fit: cover; aspect-ratio: auto; object-position: center;
+}
+.opening-spread .reference-grid figure:has(img[src*="garden"]) > a { background: #3e282e; }
+.opening-spread .reference-grid figure img[src*="garden"] { object-fit: contain; }
+.opening-spread .reference-grid figcaption { margin: 0; padding: 8px max(16px,3vw) 3px; color: #f5dfd4; }
+.opening-spread .reference-grid .reference-title,
+.opening-spread .reference-grid .reference-location,
+.opening-spread .reference-grid .reference-specs { color: inherit; }
+.opening-spread .reference-tabs { grid-area: tabs; display: flex; flex-wrap: wrap; gap: 7px 24px; margin: 0; padding: 0 max(16px,3vw) 12px; }
+.opening-spread .reference-tabs button {
+  color: #efd6cc; background: transparent; border: 0; border-bottom: 1px solid transparent; border-radius: 0;
+  min-height: 32px; font: inherit; font-size: 13px; padding: 4px 0;
+}
+.opening-spread .reference-tabs button[aria-pressed="true"],
+.opening-spread .reference-tabs button[aria-selected="true"] { color: #fff4e8; border-color: #ecded2; }
+@media(max-width:700px) {
+  .opening-spread { grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); }
+  .opening-spread #home .hero-controls, .opening-spread #home .hero-image { width: 87%; }
+  .opening-spread #home .hero-inner { gap: 16px; }
+  .opening-spread #home h1 { font-size: 29px; }
+  .opening-spread #home .hero-actions .button { font-size: 12px; }
+}
+@media(max-width:580px) {
+  .opening-spread { grid-template-columns: minmax(0,1fr); grid-template-areas: "nursery" "scenery"; }
+  .opening-spread > #home {
+    grid-template-columns: minmax(0,1.2fr) minmax(126px,.83fr);
+    grid-template-rows: minmax(195px,auto) auto;
+  }
+  .opening-spread #home .hero-inner {
+    grid-area: 1 / 2 / 3 / 3; padding: 10px 5px;
+    flex-direction: column; gap: 9px;
+  }
+  .opening-spread #home h1 { font-size: clamp(23px,5.8vw,31px); }
+  .opening-spread #home .hero-actions { flex-direction:row; flex-wrap:wrap; justify-content:center; gap:2px 8px; }
+  .opening-spread #home .hero-image { grid-area: 1 / 1; width: 100%; height: 100%; aspect-ratio: auto; }
+  .opening-spread #home .hero-controls { grid-area: 2 / 1; width:100%; min-height: 40px; padding: 4px 6px; gap:3px; }
+  .opening-spread #home .hero-controls button { flex-basis: 27px; height: 28px; }
+  .opening-spread #home .hero-caption { font-size: 10px; }
+  .opening-spread > .photo-references { border-right: 0; border-top: 1px solid #8b6265; }
+  .opening-spread .photo-references-heading { padding-block: 10px; }
+  .opening-spread .reference-grid figure img { height: clamp(225px,64vw,330px); }
+}
