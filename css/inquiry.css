@@ -1,0 +1,73 @@
+#inquiry-dialog {
+  width: min(36rem, calc(100% - 1.75rem));
+  max-width: 36rem;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #d9e1d8;
+  border-radius: 14px;
+  background: #fff;
+  color: #1b3229;
+  box-shadow: 0 26px 90px rgb(14 35 22 / 24%);
+}
+
+#inquiry-dialog::backdrop { background: rgb(14 29 23 / 52%); }
+#inquiry-dialog [hidden] { display: none; }
+#inquiry-dialog * { box-sizing: border-box; }
+#inquiry-dialog button, #inquiry-dialog input, #inquiry-dialog textarea, #inquiry-dialog select { font: inherit; }
+.rq-shell { padding: clamp(1.1rem, 3vw, 2rem); }
+.rq-heading, .rq-actions, .rq-selected { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.rq-heading { margin-bottom: 1.3rem; }
+.rq-heading h2 { margin: 0; font-size: 1.55rem; font-weight: 650; line-height: 1.3; }
+.rq-close {
+  display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%;
+  cursor: pointer; background: #eff3ed; color: #244534; line-height: 1;
+}
+#inquiry-dialog .rq-close { font-size: 1.7rem; }
+.rq-fields { display: grid; gap: 1rem; min-width: 0; padding: 0; border: 0; margin: 0; }
+.rq-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.rq-fields label { display: grid; align-content: start; gap: .35rem; color: #264434; font-size: .88rem; font-weight: 600; }
+.rq-fields input, .rq-fields select, .rq-fields textarea, .rq-manual {
+  width: 100%; min-width: 0; padding: .62rem .75rem; border: 1px solid #cdd8ce;
+  border-radius: 6px; background-color: #fff; color: #1b3229; line-height: 1.45;
+}
+#inquiry-dialog input, #inquiry-dialog select, #inquiry-dialog textarea { font-size: 1rem; font-weight: 400; }
+.rq-fields textarea, .rq-manual { resize: vertical; }
+.rq-fields input::placeholder, .rq-fields textarea::placeholder { color: #677469; }
+#inquiry-dialog :focus-visible { outline: 3px solid #31815a; outline-offset: 2px; }
+.rq-selected { align-items: start; padding: .85rem 1rem; border-left: 3px solid #518265; background: #f2f6ef; }
+.rq-selected div { display: grid; gap: .24rem; }
+.rq-selected span, .rq-selected small { color: #506457; font-size: .78rem; }
+.rq-selected strong { font-size: 1rem; overflow-wrap: anywhere; }
+.rq-remove { border: 0; padding: .25rem; background: none; color: #315c45; text-decoration: underline; cursor: pointer; }
+.rq-actions { margin-top: 1.25rem; }
+.rq-note, .rq-feedback { margin: 0; font-size: .8rem; color: #526456; line-height: 1.6; }
+.rq-feedback:not(:empty), .rq-manual { margin-top: .8rem; }
+.rq-feedback.rq-error { color: #a33224; }
+.rq-primary { min-height: 43px; flex-shrink: 0; padding: .65rem 1.2rem; border: 1px solid #205741; border-radius: 6px; background: #205741; color: white; cursor: pointer; }
+.rq-primary:hover { background: #183f31; }
+.rq-primary:disabled { opacity: .65; cursor: wait; }
+.rq-receipt h3 { margin: 0; }
+.rq-receipt p { margin: .65rem 0 1.5rem; overflow-wrap: anywhere; }
+.rq-receipt h3:focus { outline: 0; }
+.rq-basket { min-width:0; }
+.rq-basket h3 { margin:0 0 .65rem; font-size:1rem; }
+.rq-basket-rows { display:grid; gap:.55rem; }
+.rq-line { padding:.75rem; background:#f3f6f1; border-left:2px solid #598168; }
+.rq-line-head { display:flex; justify-content:space-between; align-items:baseline; gap:.6rem; }
+.rq-line small { display:block; margin:.2rem 0 .5rem; color:#526456; overflow-wrap:anywhere; }
+.rq-line .rq-row { grid-template-columns: 1.3fr 1fr; gap:.5rem; }
+.rq-line input[readonly] { background: #eef0ec; color:#435344; }
+.rq-browse { display:inline-block; margin:.6rem 0 0; color:#21523b; }
+.rq-visit-info { color:#294f3a; }
+.rq-visit-info:has([data-visit-address][hidden]):has([data-visit-map][hidden]) { display:none; }
+.rq-added { position:fixed; z-index:20; bottom:70px; left:50%; transform:translateX(-50%); width:max-content; max-width:95vw; padding:.7rem 1rem; border-radius:5px; background:#1c4936; color:white; box-shadow:0 4px 20px #162e232b; font:500 14px/1.5 "Microsoft YaHei",sans-serif; }
+.rq-added button { border:0; background:transparent; color:white; padding:2px; text-decoration:underline; font:inherit; }
+
+@media (max-width: 540px) {
+  #inquiry-dialog { max-height: calc(100dvh - 1rem); }
+  .rq-row { grid-template-columns: 1fr; gap: .8rem; }
+  .rq-fields { gap: .8rem; }
+  .rq-actions { flex-direction: column; align-items: stretch; gap: .5rem; }
+}

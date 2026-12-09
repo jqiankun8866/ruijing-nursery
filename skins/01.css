@@ -1,0 +1,73 @@
+/* 苗圃长卷。左侧题字、选苗与询价共用一条边线，轮播切换紧随题图。 */
+:root {--paper:#f6f7f2;--ink:#243329;--green:#344f3a;--forest:#253c2b;--line:#cbd0c5;--muted:#536052;--gutter:clamp(18px,4.6vw,80px);--song:"Songti SC","STSong","SimSun",serif;}
+body {background:var(--paper);}
+.site-header {background:#f8f9f5;}
+.wordmark {font:600 30px var(--song);letter-spacing:.08em;}
+.wordmark::before {display:none;}
+.button {border-radius:0;}
+.site-nav {gap:clamp(10px,1.7vw,30px);margin:0 2% 0 auto;}
+.head-inquire {color:var(--forest);background:transparent;border-color:#9ca899;}
+.head-inquire:hover {color:#fff;background:var(--forest);}
+.hero {--strip-height:54px;min-height:clamp(450px,44vw,790px);align-items:stretch;color:#fff;background:#eef0e8;}
+.hero-image {object-position:center 50%;filter:none;}
+.hero::after {background:linear-gradient(90deg,rgba(16,33,20,.78),rgba(17,32,19,.30) 30%,transparent 60%);}
+.hero-inner {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-block:clamp(25px,3vw,70px);}
+.hero h1 {font:normal clamp(33px,3.6vw,62px)/1.2 var(--song);letter-spacing:.07em;display:flex;flex-direction:row-reverse;gap:.16em;text-shadow:0 1px 6px #18291e90;}
+.hero h1 span {writing-mode:vertical-rl;}
+.hero h1 span:last-child {margin-top:.62em;}
+.hero-actions {margin-top:clamp(18px,2.6vw,45px);gap:8px;}
+.hero-actions .button {padding:9px 13px;font-size:13px;min-height:36px;min-width:84px;}
+.hero-actions .button-outline {background:#1e3327a6;}
+.hero-controls {background:#f2f4ec;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;justify-content:flex-start;padding-inline:max(var(--gutter),calc((100% - 1280px) / 2));}
+.hero-controls .hero-caption {order:1;min-width:0;color:#475447;text-align:left;}
+.hero-controls button {flex:0 0 32px;width:32px;height:32px;color:var(--ink);border-color:#899683;}
+.hero-controls button:hover {color:white;}
+.section h2,.contact-section h2 {font-family:var(--song);font-weight:500;letter-spacing:.02em;}
+.base-photo {border-radius:0;}
+.base-photo figcaption {position:static;background:none;color:#505c4e;padding:5px 0;}
+.projects {background:#edf0e6;}
+@media(max-width:800px){.hero{min-height:480px;}.hero h1{font-size:38px;}.site-nav{margin:0;gap:0;}.hero::after{background:linear-gradient(90deg,#102016c2,rgba(16,32,22,.42) 39%,transparent 82%);}}
+@media(max-width:530px){.wordmark{font-size:24px;}.hero{min-height:410px;}.hero h1{font-size:29px;}.hero-image{object-position:43% center;}.hero-inner{padding-block:22px;}.hero-actions .button{min-width:78px;padding:8px;font-size:12px;}.hero-controls{gap:8px;}.topbar{gap:4px;}}
+
+/* 上幅保留苗圃全景，下幅以原比例展开单株在不同空间里的实拍。 */
+.opening-spread { background:var(--paper); border-bottom:1px solid var(--line); }
+.opening-spread #home { --strip-height:39px; min-height:clamp(322px,26vw,460px); }
+.opening-spread .hero-image { object-position:center 12%; }
+.opening-spread .hero-inner { padding-block:18px; }
+.opening-spread .hero h1 { font-size:clamp(26px,2.35vw,39px); }
+.opening-spread .hero-actions { margin-top:12px; }
+.opening-spread .hero-actions .button { padding:5px 10px; min-height:31px; }
+.opening-spread .hero-controls button { flex-basis:28px; height:28px; font-size:20px; }
+.opening-spread .photo-references { display:grid; grid-template-columns:minmax(210px,.7fr) minmax(0,1.45fr); grid-template-areas:"head photo" "tabs photo"; grid-template-rows:auto 1fr; gap:14px clamp(30px,6.5vw,104px); width:min(1080px,86%); margin:0 auto; padding:clamp(24px,2.6vw,46px) 0; }
+.opening-spread .photo-references-heading { grid-area:head; align-items:flex-start; flex-direction:column; gap:8px; }
+.opening-spread .photo-references-heading h2 {font-size:clamp(30px,2.65vw,49px); letter-spacing:.055em;}
+.opening-spread .photo-references-heading a {color:#596555;border-bottom:0;}
+.opening-spread .reference-tabs { grid-area:tabs; align-self:start; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px; margin-top:8px; }
+.opening-spread .reference-tabs button { display:flex; align-items:center; justify-content:space-between; gap:6px; text-align:left; padding:11px 2px; border-top:1px solid #bdc7b8; border-bottom:0; font:normal clamp(16px,1.3vw,21px) var(--song); color:#4a5749; }
+.opening-spread .reference-tabs button[aria-pressed="true"] {color:#1a3420;}
+.opening-spread .reference-tabs button[aria-pressed="true"]::after {content:"";width:7px;height:7px;background:currentColor;border-radius:50%;}
+.opening-spread .reference-grid {grid-area:photo;}
+.opening-spread .reference-image {width:100%;background:#e9ede5;}
+.opening-spread .reference-image img {width:100%;height:clamp(255px,24vw,370px);object-fit:cover;object-position:50% 37%;}
+.opening-spread figure[data-photo="garden"] .reference-image img {object-fit:contain;}
+.opening-spread figure[data-photo="park"] .reference-image img {width:100%;height:auto;aspect-ratio:1.64;object-position:50% 14%;}
+.opening-spread .reference-specs {color:#3a503d;}
+@media(max-width:760px) {
+  .opening-spread .photo-references {width:calc(100% - 2 * var(--gutter));gap:15px 24px;grid-template-columns:minmax(150px,.65fr) minmax(0,1.35fr);}
+}
+@media(min-width:761px) {
+  .opening-spread .reference-grid {width:min(100%,590px);}
+}
+@media(max-width:580px) {
+  .opening-spread #home {min-height:283px;--strip-height:35px;}
+  .opening-spread .hero h1 {font-size:23px;}
+  .opening-spread .hero-inner {padding-block:12px;}
+  .opening-spread .hero-actions {margin-top:8px;}
+  .opening-spread .photo-references {display:flex;flex-direction:column;gap:9px;padding:20px 0 24px;}
+  .opening-spread .photo-references-heading {flex-direction:row;align-items:baseline;gap:8px;}
+  .opening-spread .photo-references-heading h2 {font-size:25px;}
+  .opening-spread .reference-tabs {display:grid;align-self:stretch;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;}
+  .opening-spread .reference-tabs button {font-size:14px;padding:6px 1px;min-height:32px;}
+  .opening-spread .reference-image img {height:auto;aspect-ratio:1.48;}
+  .opening-spread .reference-grid figcaption {padding-top:7px;}
+}
