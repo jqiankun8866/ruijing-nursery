@@ -1,0 +1,22 @@
+.slide-picker { display:none; }
+html[data-design] #home noscript { display:none; }
+.base-copy .visit-link { margin-right:.6em; }
+
+.photo-references { color:var(--ink); min-width:0; }
+.photo-references-heading { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+.photo-references-heading h2 { margin:0; font:normal clamp(23px,2.1vw,36px)/1.2 "Songti SC",SimSun,serif; }
+.photo-references-heading a,.reference-specs { font-size:12px; text-decoration:none; border-bottom:1px solid currentColor; white-space:nowrap; }
+.photo-references-heading a:hover,.reference-specs:hover { text-decoration:underline; text-underline-offset:3px; }
+.reference-tabs { display:flex; flex-wrap:wrap; gap:clamp(12px,1.6vw,24px); }
+.reference-tabs button { padding:4px 0; min-height:34px; font-size:13px; background:transparent; border:0; border-bottom:1px solid transparent; color:inherit; }
+.reference-tabs button[aria-pressed="true"] {border-color:currentColor; font-weight:650;}
+.reference-grid,.reference-grid figure { min-width:0; margin:0; }
+.reference-grid .reference-image { display:block; }
+.reference-image img { display:block; width:100%; height:auto; }
+.reference-grid figcaption { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:10px; }
+.reference-title { display:block; font:500 clamp(16px,1.35vw,22px)/1.4 "Songti SC",SimSun,serif; }
+.reference-location { display:block; margin-top:2px; font-size:12px; }
+.reference-image:focus-visible,.reference-tabs button:focus-visible,.reference-specs:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+html:not([data-design]) .photo-references { margin:36px auto; width:min(90%,1200px); }
+html:not([data-design]) .reference-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:18px; margin-top:18px; }
+html:not([data-design]) .reference-image img { aspect-ratio:1.4; object-fit:cover; }

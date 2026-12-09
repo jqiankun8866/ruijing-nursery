@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1b4030">
+  <meta name="description" content="明光市瑞景苗木有限公司工程苗木供应网站。了解苗圃基地，查看单株照片和苗木规格，按项目清单询价。">
+  <title>瑞景苗木，直供园林工程｜明光市瑞景苗木有限公司</title>
+  <link rel="stylesheet" href="./css/site.css">
+  <link rel="stylesheet" href="./css/catalog.css">
+  <link rel="stylesheet" href="./css/inquiry.css">
+  <link rel="stylesheet" href="./css/contact.css">
+  <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./skins/shared.css">
+  <script src="./skins/design.js"></script>
+  <script defer src="./js/site-content.js"></script>
+  <script defer src="./js/config.js"></script>
+  <script defer src="./js/api.js"></script>
+  <script defer src="./js/plant-fields.js"></script>
+  <script defer src="./js/plant-filter.js"></script>
+  <script defer src="./js/catalog.js"></script>
+  <script defer src="./js/inquiry.js"></script>
+  <script defer src="./js/contact.js"></script>
+  <script defer src="./js/photo-gallery.js"></script>
+  <script defer src="./js/homepage.js"></script>
+  <script defer src="./js/site.js"></script>
+  <noscript><style>
+    [data-inquire], [data-contact], [data-site-search], [data-visit], #project-enquire,
+    .menu-toggle, .catalog-loading, #projects, a[href="#projects"] { display:none; }
+  </style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#catalog">跳到苗木目录</a>
+  <header class="site-header">
+    <div class="container topbar">
+      <a class="wordmark" href="#home" aria-label="瑞景苗木首页">瑞景苗木</a>
+      <nav id="site-nav" class="site-nav" aria-label="主导航">
+        <a href="#home" aria-current="location">首页</a>
+        <a href="#base">公司与基地</a>
+        <a href="#catalog">苗木目录</a>
+        <a href="./specs.html#spec-table">规格与报价</a>
+        <a href="#projects">工程用苗</a>
+        <a href="#cases" hidden id="case-nav">工程案例</a>
+        <a href="#guide">采购指南</a>
+      </nav>
+      <div class="head-actions">
+        <button class="site-search-toggle" type="button" aria-label="搜索全站" data-site-search>
+          <span aria-hidden="true"></span>
+        </button>
+        <button class="button head-inquire" type="button" data-inquire>咨询报价</button>
+        <button class="menu-toggle" type="button" aria-label="展开导航" aria-controls="site-nav" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 调整首页栏目顺序时移动下面对应的 section；保留 id 可让导航和外部链接继续工作。 -->
+  <main>
+    <div class="opening-spread">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <img class="hero-image" hidden alt="" fetchpriority="high">
+        <noscript>
+          <img class="hero-image" src="./assets/hero-concept.webp" alt="以基地航拍为参考创作的苗圃宣传图，自然光下的树冠、地块与圃道">
+          <div class="hero-controls"><span class="hero-caption">苗圃形象宣传图 · AI 创作</span></div>
+        </noscript>
+        <div class="container hero-inner">
+          <h1 id="hero-title"><span>瑞景苗木，</span><span>直供园林工程</span></h1>
+          <div class="hero-actions">
+            <a class="button button-white" href="#catalog">查看苗木</a>
+            <button class="button button-outline" type="button" data-inquire>按清单询价</button>
+          </div>
+        </div>
+        <div class="hero-controls" hidden>
+          <button type="button" class="hero-prev" aria-label="上一张首屏图片">‹</button>
+          <span class="hero-caption" aria-live="polite"></span>
+          <button type="button" class="hero-next" aria-label="下一张首屏图片">›</button>
+        </div>
+        <div class="slide-picker" role="group" aria-label="选择首屏图片"></div>
+      </section>
+
+      <section class="photo-references" id="photo-gallery" aria-labelledby="photo-heading">
+        <div class="photo-references-heading">
+          <h2 id="photo-heading">树在现场</h2>
+          <a href="./credits.html">实拍参考与出处</a>
+        </div>
+        <div class="reference-tabs" role="group" aria-label="选择实拍场景" hidden>
+          <button type="button" data-photo="enterprise" aria-controls="photo-enterprise">企业</button>
+          <button type="button" data-photo="park" aria-controls="photo-park">公园</button>
+          <button type="button" data-photo="urban" aria-controls="photo-urban">城建</button>
+          <button type="button" data-photo="garden" aria-controls="photo-garden">庭院</button>
+        </div>
+        <div class="reference-grid">
+          <figure data-photo="enterprise" id="photo-enterprise">
+            <a class="reference-image" href="./specs.html?species=朴树#spec-table" aria-label="查看朴树规格">
+              <img src="./photos/enterprise.jpg" srcset="./photos/enterprise-small.webp 560w, ./photos/enterprise-large.webp 1120w" sizes="(max-width: 700px) 96vw, (max-width: 1440px) 46vw, 720px" width="1165" height="960" loading="lazy" alt="朴树向两侧伸展，树冠下是通往香港中央图书馆的人行通道">
+            </a>
+            <figcaption>
+              <div><span class="reference-title">树下通行 · 朴树</span><small class="reference-location">香港中央图书馆入口</small></div>
+              <a class="reference-specs" href="./specs.html?species=朴树#spec-table">查看朴树规格 ↗</a>
+            </figcaption>
+          </figure>
+          <figure data-photo="park" id="photo-park">
+            <a class="reference-image" href="./specs.html?species=朴树#spec-table" aria-label="查看朴树规格">
+              <img src="./photos/park.jpg" srcset="./photos/park-small.webp 560w, ./photos/park-large.webp 1120w" sizes="(max-width: 700px) 96vw, (max-width: 1440px) 46vw, 720px" width="2160" height="1457" loading="lazy" alt="横滨草坡上一株孤植朴树，蓝天衬出树冠完整的轮廓">
+            </a>
+            <figcaption>
+              <div><span class="reference-title">草坡孤植 · 朴树</span><small class="reference-location">横滨清水丘公园</small></div>
+              <a class="reference-specs" href="./specs.html?species=朴树#spec-table">查看朴树规格 ↗</a>
+            </figcaption>
+          </figure>
+          <figure data-photo="urban" id="photo-urban">
+            <a class="reference-image" href="./specs.html?species=乌桕#spec-table" aria-label="查看乌桕规格">
+              <img src="./photos/urban.jpg" srcset="./photos/urban-small.webp 560w, ./photos/urban-large.webp 1120w" sizes="(max-width: 700px) 96vw, (max-width: 1440px) 46vw, 720px" width="2160" height="1440" loading="lazy" alt="秋季的乌桕沿佐贺江川生长，红叶倒映在河面上">
+            </a>
+            <figcaption>
+              <div><span class="reference-title">滨水秋色 · 乌桕</span><small class="reference-location">佐贺江川沿岸</small></div>
+              <a class="reference-specs" href="./specs.html?species=乌桕#spec-table">查看乌桕规格 ↗</a>
+            </figcaption>
+          </figure>
+          <figure data-photo="garden" id="photo-garden">
+            <a class="reference-image" href="./specs.html?species=朴树#spec-table" aria-label="查看朴树规格">
+              <img src="./photos/garden.jpg" srcset="./photos/garden-small.webp 560w, ./photos/garden-large.webp 960w" sizes="(max-width: 700px) 96vw, (max-width: 1440px) 46vw, 720px" width="960" height="1239" loading="lazy" alt="南莲园池的亭檐掩映在朴树的树干和树冠之间">
+            </a>
+            <figcaption>
+              <div><span class="reference-title">亭边成荫 · 朴树</span><small class="reference-location">香港南莲园池</small></div>
+              <a class="reference-specs" href="./specs.html?species=朴树#spec-table">查看朴树规格 ↗</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <section id="base" class="section base-section" aria-labelledby="base-heading">
+      <div class="container base-layout">
+        <figure class="base-photo">
+          <img loading="lazy" src="./assets/hero-concept.webp" alt="以基地航拍为参考创作的苗圃宣传图，展示成片苗木及地块间的圃道">
+          <figcaption>苗圃形象宣传图 · AI 创作</figcaption>
+        </figure>
+        <div class="base-copy">
+          <h2 id="base-heading">公司与基地</h2>
+          <p>明光市瑞景苗木有限公司在安徽明光经营 1500 亩苗木基地，主营朴树、乌桕等工程苗木，服务房地产绿化和园林景观项目。</p>
+          <p>看中某株苗木，可以凭编号核对树形与规格。已有工程清单，也可以直接询问可供数量和交付条件。</p>
+          <a class="text-action" href="#catalog">浏览单株档案</a>
+          <button class="text-action visit-link" type="button" data-visit>预约看苗</button>
+          <a class="text-action visit-link" href="./assets/base.jpg" target="_blank" rel="noopener">看基地航拍实景</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section projects" aria-labelledby="project-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="project-heading">工程用苗</h2>
+          <span>AI 应用场景示意</span>
+        </div>
+        <div class="scene-cards" id="scene-cards" role="group" aria-label="项目类型"></div>
+        <div class="project-guide">
+          <div class="project-answer" aria-live="polite">
+            <h3 id="project-title"></h3>
+            <p id="project-description"></p>
+          </div>
+          <button class="text-action" type="button" id="project-enquire">按项目询价</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="section cases-section" hidden aria-labelledby="case-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="case-heading">工程案例</h2>
+          <select id="case-type" aria-label="筛选案例类型"></select>
+        </div>
+        <div id="case-list" class="case-list"></div>
+      </div>
+    </section>
+
+    <section id="featured" class="section featured-section" hidden aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="featured-title">精选单株</h2>
+          <a href="./specs.html">查看规格表</a>
+        </div>
+        <div class="featured-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <section id="guide" class="section guide-section" aria-labelledby="guide-title">
+      <div class="container guide-layout">
+        <div>
+          <h2 id="guide-title">采购指南</h2>
+          <p>按树号选苗或提交工程清单，销售逐项核对规格和可供量。需要现场定树，可预约到圃看苗，再确认报价、交付地点与时间。</p>
+          <a class="text-action" href="./specs.html#spec-terms">查看规格说明</a>
+        </div>
+        <div id="guide-list"></div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section catalog-section" aria-label="苗木目录">
+      <div class="container" id="catalog-root">
+        <h2>苗木目录</h2>
+        <p class="catalog-loading">正在载入苗木图册…</p>
+        <noscript><p>启用浏览器的 JavaScript 即可查看图册和填写询价。</p></noscript>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section" aria-labelledby="contact-heading">
+      <div class="container contact-inner">
+        <div>
+          <h2 id="contact-heading">按项目清单询价</h2>
+          <p>准备好品种、规格、数量与到货地点，就可以开始询价。</p>
+        </div>
+        <button class="button button-white" type="button" data-inquire>填写询价单</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <span>明光市瑞景苗木有限公司</span>
+        <div class="footer-consult">
+          <button type="button" data-contact="phone">电话咨询</button>
+          <button type="button" data-contact="wechat">微信咨询</button>
+          <button type="button" data-visit>预约看苗</button>
+        </div>
+      </div>
+      <div class="footer-links"><a href="./credits.html">影像来源</a><a href="#home">返回顶部 ↑</a></div>
+    </div>
+  </footer>
+  <dialog id="tree-dialog"></dialog>
+  <dialog id="inquiry-dialog"></dialog>
+  <dialog class="home-dialog" id="search-dialog" aria-labelledby="search-title"></dialog>
+  <dialog class="home-dialog" id="case-dialog" aria-labelledby="case-dialog-title"></dialog>
+</body>
+</html>

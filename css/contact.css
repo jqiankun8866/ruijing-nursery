@@ -1,0 +1,29 @@
+.rc-rail {
+  position: fixed; right: 12px; bottom: 18vh; z-index: 8; display: grid; width: 58px;
+  border: 1px solid #d2ddd3; border-radius: 5px; background: #fff; overflow: hidden;
+  box-shadow: 0 3px 16px rgb(18 48 34 / 10%);
+}
+.rc-rail button { border: 0; border-bottom: 1px solid #dce5dc; color: #214c37; background:#fff; padding: 10px 3px; min-height: 41px; font: 600 12px/1.4 "Microsoft YaHei", sans-serif; }
+.rc-rail button:last-child { background:#205741;color:#fff;border:0; }
+.rc-rail button:hover { background:#e1ebe0;color:#163c2c; }
+.rc-rail :focus-visible { outline-offset:-3px; }
+#contact-dialog { border:1px solid #d5dfd5; padding:0; color:#213e2d; border-radius:10px; margin:auto; width:min(360px,calc(100% - 28px)); max-height:90dvh; overflow:auto; }
+#contact-dialog::backdrop { background:rgb(11 29 20 / 52%); }
+.rc-panel { padding:23px; }
+.rc-panel header { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.rc-panel h2 { margin:0;font-size:21px; }
+.rc-details p { margin:14px 0; line-height:1.65; }
+.rc-value { font-weight:600; overflow-wrap:anywhere; }
+.rc-action,.rc-close,.rc-continue { font:inherit; cursor:pointer; }
+.rc-action { display:inline-flex; background:white;color:#205741;border:1px solid #b5cbb8;border-radius:4px;padding:8px 13px;text-decoration:none;margin:0 8px 0 0; }
+.rc-primary { background:#205741;color:white; }
+.rc-close { border:0;background:#edf3ed;color:#365040;border-radius:50%;font-size:22px;width:36px;height:36px; }
+.rc-continue { display:block; margin-top:15px; padding:1px; background:none;border:0;color:#205741;text-decoration:underline; }
+.rc-msg:empty { display:none; }
+.rc-qr { width:min(215px,100%);height:auto;margin:16px auto 8px; }
+@media (max-width: 920px) {
+  body:has(.rc-rail) { padding-bottom:calc(52px + env(safe-area-inset-bottom)); }
+  .rc-rail { inset:auto 0 0; width:auto; grid-template-columns:repeat(4,1fr); border:0; border-top:1px solid #cfd9cf; border-radius:0; padding-bottom:env(safe-area-inset-bottom); }
+  .rc-rail button { border-bottom:0; border-right:1px solid #dce5dc; min-height:50px;font-size:13px; }
+}
+@media print { .rc-rail { display:none; } }
